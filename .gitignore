@@ -3,10 +3,12 @@
 .vscode/
 
 # Python
-venv/
-.venv/
 __pycache__/
+venv/
+
+# Python testing & coverage
 .pytest_cache/
+.coverage
 
 # OS Files
 .DS_Store
