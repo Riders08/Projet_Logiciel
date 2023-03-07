@@ -13,7 +13,7 @@ def random_points(n: int) -> List[Point]:
     return arr
 
 
-def test_FileRepo():
+def test_file_repo():
     file_repo = FileRepo()
     rand_points = random_points(100)
 
@@ -31,7 +31,3 @@ def test_FileRepo():
             p = rand_points[i - 1]
             assert list(row) == [str(p.frame_id), str(p.x), str(p.y)]
     remove("test.csv")
-
-
-if __name__ == "__main__":
-    test_FileRepo()
