@@ -7,9 +7,10 @@ subject "Développement logiciel" in first year.
 
 ## Table of content
 
-1. [Unit tests](#unit-tests)
-2. [Virtual environment](#virtual-environment)
-3. [Code Style](#code-style)
+1. [Dependencies](#dependencies)
+2. [Unit tests](#unit-tests)
+3. [Virtual environment](#virtual-environment)
+4. [Code Style](#code-style)
 
 
 ## Dependencies
@@ -134,5 +135,4 @@ different editors and environment to use the (almost) same config.
 To keep the structure of the code clean and without inconsistencies, the Python
 code follow the [PEP 8](https://peps.python.org/pep-0008) rules, as they are an
 official document and of the Python foundation, and help maintain readability,
-and most important, consistency. The python code should run on Python version
-3.6 or higher.
+and most important, consistency.
