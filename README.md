@@ -24,9 +24,17 @@ main package of this application. It is used to display and to interact with the
 GUI.
 
 First, let's see if tkinter is installed in your system:
+
+On Unix / macOS:
 ```shell
-python -m tkinter
+python3 -m tkinter
 ```
+
+On Windows:
+```shell
+py -m tkinter
+```
+
 This line should open a window demonstrating a simple Tk interface, letting you
 know that tkinter is properly installed on your system.
 
@@ -43,10 +51,8 @@ brew install python-tk@3.11
 (replace `@3.11` with the version of Python you are using. Example `@3.9`)
 
 #### Arch Linux
-If you don't use [yay](https://github.com/Jguer/yay),
-replace `yay` with `sudo pacman`
 ```shell
-yay -Sy tk
+sudo pacman -Sy tk
 ```
 
 #### Ubuntu
@@ -118,6 +124,7 @@ source venv/bin/activate
 ### On Windows:
 ```powershell
 py -m venv venv
+chmod +x venv/bin/activate
 .\venv\Scripts\activate
 ```
 **Note:** A virtual environment install packages only in the selected
