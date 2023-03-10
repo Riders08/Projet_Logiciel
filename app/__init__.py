@@ -1,4 +1,5 @@
-from .model import Point, FileRepo
+from .models import Point, FileRepo, Video
+from .views import View
 
 
-__all__ = ("Point", "FileRepo")
+__all__ = ("Point", "FileRepo", "Video", "View")
