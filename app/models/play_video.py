@@ -1,4 +1,4 @@
-from typing import Optional, Union
+from typing import Optional
 
 from numpy import ndarray
 from PIL.Image import fromarray
@@ -11,7 +11,7 @@ from cv2 import (
 
 
 class Application:
-    def __init__(self, window, window_title):
+    def __init__(self, window):
         self.pause = True
         self.cap: Optional[VideoCapture] = None
         self.height: int = 0
@@ -34,25 +34,34 @@ class Application:
         self.height = self.cap.get(CAP_PROP_FRAME_HEIGHT)
         self.canvas.config(width=self.width, height=self.height)
 
-    def get_frame(self) -> Union[bool, Optional[ndarray]]:
+    def get_frame(self) -> Optional[ndarray]:
         """
-        Get only one frame.
+        Get the next frame, if available, of self.cap.
+
+        Returns:
+            The frame as a numpy.ndarray object, or None if the frame
+            does not exist (for example if it's the End of the video).
         """
-        if self.cap.isOpened():
-            ret, frame = self.cap.read()
-            if not ret:
-                self.pause = True
-                messagebox.showerror(title="Alert", message="End of the video.")
-                return ret, None
-            return ret, cvtColor(frame, COLOR_BGR2RGB)
+        if not self.cap.isOpened():
+            self.pause = True
+            return None
+
+        ret, frame = self.cap.read()
+        if not ret:
+            self.pause = True
+            messagebox.showerror(title="Alert", message="End of the video.")
+            return None
+
+        self.pause = False
+        return cvtColor(frame, COLOR_BGR2RGB)
 
     def play_video(self) -> None:
         """
         Get a frame from the video source, and go to the next frame
         automatically.
         """
-        ret, frame = self.get_frame()
-        if ret:
+        frame = self.get_frame()
+        if frame is not None:
             self.photo = PhotoImage(image=fromarray(frame))
             self.canvas.create_image(0, 0, image=self.photo, anchor=NW)
         if not self.pause:
@@ -67,4 +76,4 @@ class Application:
 
 
 if __name__ == "__main__":
-    Application(Tk(), "Video Tracker")
+    Application(Tk())
