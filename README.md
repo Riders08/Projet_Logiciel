@@ -162,3 +162,8 @@ To keep the structure of the code clean and without inconsistencies, the Python
 code follow the [PEP 8](https://peps.python.org/pep-0008) rules, as they are an
 official document and of the Python foundation, and help maintain readability,
 and most important, consistency.
+
+The docstrings are writen according to the
+[PEP 257](https://peps.python.org/pep-0257/) and the
+[Google](https://github.com/google/styleguide/blob/gh-pages/pyguide.md#38-comments-and-docstrings)
+'s docstrings style.
