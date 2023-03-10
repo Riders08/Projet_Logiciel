@@ -2,10 +2,10 @@ from models import Video
 from views import View
 from controllers import Controller
 
-import tkinter as tk
+from tkinter import Tk
 
 
-class Application(tk.Tk):
+class Application(Tk):
     def __init__(self):
         super().__init__()
         self.title("Video Tracker")

@@ -1,10 +1,7 @@
-import tkinter as tk
-from tkinter import ttk
-import PIL.Image
-import PIL.ImageTk
+from tkinter import Frame
 
 
-class View(tk.Frame):
+class View(Frame):
     def __init__(self, parent):
         super().__init__(parent)
         self.controller = None
