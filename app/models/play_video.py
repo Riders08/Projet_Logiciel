@@ -13,17 +13,15 @@ from cv2 import (
 class Application:
     def __init__(self, window, window_title):
         self.pause = True
-        self.filename: str = ""
         self.cap: Optional[VideoCapture] = None
         self.height: int = 0
         self.width: int = 0
         self.window = window
         self.canvas = Canvas(window)
-        self.delay = 15   # ms
+        self.delay = 15  # ms
         self.filename = "./assets/videos/compteur.mp4"
         self.photo: Optional[PhotoImage] = None
 
-        self.window.title(window_title)
         self.canvas.pack()
         self.open_file()
         self.play_video()
@@ -44,7 +42,7 @@ class Application:
             ret, frame = self.cap.read()
             if not ret:
                 self.pause = True
-                messagebox.showerror(title='Alert', message='End of the video.')
+                messagebox.showerror(title="Alert", message="End of the video.")
                 return ret, None
             return ret, cvtColor(frame, COLOR_BGR2RGB)
 
@@ -68,5 +66,5 @@ class Application:
             self.cap.release()
 
 
-# Create a window and pass it to videoGUI Class
-Application(Tk(), "Video Tracker")
+if __name__ == "__main__":
+    Application(Tk(), "Video Tracker")
