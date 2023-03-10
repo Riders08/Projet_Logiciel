@@ -8,9 +8,10 @@ subject "Développement logiciel" in first year.
 ## Table of content
 
 1. [Dependencies](#dependencies)
-2. [Unit tests](#unit-tests)
-3. [Virtual environment](#virtual-environment)
-4. [Code Style](#code-style)
+2. [Run the application](#run-the-application)
+3. [Unit tests](#unit-tests)
+4. [Virtual environment](#virtual-environment)
+5. [Code Style](#code-style)
 
 
 ## Dependencies
@@ -76,6 +77,22 @@ pip install -r requirements.txt
 ```
 
 
+## Run the application
+
+_If you installed the packages with a [virtual env](#virtual-environment),
+remember to activate it before to run it._
+
+On Unix / macOS:
+```shell
+python3 app/main.py
+```
+
+On Windows:
+```powershell
+py app/main.py
+```
+
+
 ## Unit tests
 
 To run the unit tests, two additional python packages are necessary:
@@ -93,6 +110,8 @@ pip install -r tests/requirements.txt
 ```
 
 ### Step 2. Run with pytest
+_If you installed the packages with a [virtual env](#virtual-environment),
+remember to activate it before to run it._
 ```shell
 coverage run -m pytest tests
 ```
