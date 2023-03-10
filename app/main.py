@@ -8,7 +8,9 @@ import tkinter as tk
 class Application(tk.Tk):
     def __init__(self):
         super().__init__()
-        self.title('Video Tracker')
+        self.title("Video Tracker")
+        self.geometry("1080x720")
+
         # create a video model
         video = Video()
         # create a view and place it on the root window
@@ -18,10 +20,7 @@ class Application(tk.Tk):
         # set the controller to view
         view.set_controller(controller)
 
-    def mainloop(self) -> None:
-        ...
 
-
-if __name__ == '__main__':
+if __name__ == "__main__":
     app = Application()
     app.mainloop()
