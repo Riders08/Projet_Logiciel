@@ -1,5 +1,5 @@
 import csv
-from typing import Final, List
+from typing import List
 
 
 class Point:
