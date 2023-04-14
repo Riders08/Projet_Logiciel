@@ -155,6 +155,9 @@ it every time!).
 
 ## Code style
 
+⚠︎ The code needs to be compatible with python3.7.3 as it's the version installed
+on the CREMI'S computers.
+
 At the root of the project is a [.editorconfig](./.editorconfig) file to allow
 different editors and environment to use the (almost) same config.
 
