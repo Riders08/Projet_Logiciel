@@ -40,8 +40,12 @@ class View(Frame):
         self.canvas.config(width=width, height=height)
         
     def add_buttons(self, forward_func, play_func) -> None:
-        forward_button = Button(self.parent, text="Next frame", command=forward_func)
+        button_frame = Frame(self.parent)
+        button_frame.place(x = 540, y = 650)
+        
+        forward_button = Button(button_frame, text="Next frame", command=forward_func)
         forward_button.pack()
 
-        play_button = Button(self.parent, text="Play / pause", command=play_func)
+        play_button = Button(button_frame, text="Play / pause", command=play_func)
         play_button.pack()
+        
