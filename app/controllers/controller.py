@@ -1,21 +1,37 @@
 from typing import Optional
 
-from tkinter import filedialog
+from PIL.Image import fromarray
+from PIL.ImageTk import PhotoImage
+from tkinter import NW, filedialog
 
 from models.points import  FileRepo
+# Only for typing support
+from models.video import Video
+from views import View
 
 class Controller:
-    def __init__(self, video, view):
+    def __init__(self, video: Video, view: View):
         self.video = video
         self.view = view
-        self.points = FileRepo
+        self.points = FileRepo()
+        self.file_path = ""
+        
+        self.delay = 15  # ms
+        self.photo: Optional[PhotoImage] = None
 
-    def open_file_explorer(self) -> Optional[str]:
+    def open_file_explorer(self) -> None:
         file_path = filedialog.askopenfilename(
             initialdir="./",
             title="Sélectionnez une vidéo",
             filetypes=(("Vidéos", "*.mov, *.mp4"),))
-        return file_path or None
+        if file_path == "":
+            return
+        self.file_path = file_path
+        self.video.run_video(self.file_path)
+        self.view.set_size(self.video.width, self.video.height)
+        self.play_video()
+                    
+                    
     
     def save_file(self) -> None:
         file_path = filedialog.asksaveasfile(
@@ -27,3 +43,17 @@ class Controller:
             self.points.save_file(file_path)
 
   
+    def play_video(self) -> None:
+        """
+        Get a frame from the video source, and go to the next frame
+        automatically.
+        """
+        frame = self.video.get_frame()
+        if frame is None:
+            return
+        self.photo = PhotoImage(image=fromarray(frame))
+        self.view.canvas.create_image(0, 0, image=self.photo, anchor=NW)
+        
+        
+        
+        self.view.parent.after(self.delay, self.play_video)
