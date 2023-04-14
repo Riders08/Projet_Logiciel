@@ -9,14 +9,12 @@ from cv2 import (
 )
 
 class Video:
-    def __init__(self):  
-        self.pause = True
+    def __init__(self):
         self.cap: Optional[VideoCapture] = None
         self.height: int = 0
         self.width: int = 0
 
     def run_video(self, path: str):
-        self.pause = False
         self.cap = VideoCapture(path)
         self.width = self.cap.get(CAP_PROP_FRAME_WIDTH)
         self.height = self.cap.get(CAP_PROP_FRAME_HEIGHT)
@@ -37,6 +35,5 @@ class Video:
             messagebox.showerror(title="Alert", message="End of the video.")
             return None
 
-        self.pause = False
         frame = resize(frame, (self.width, self.height))
         return cvtColor(frame, COLOR_BGR2RGB)

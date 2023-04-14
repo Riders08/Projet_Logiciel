@@ -11,11 +11,12 @@ from views import View
 
 class Controller:
     def __init__(self, video: Video, view: View):
+        self.pause = True
         self.video = video
         self.view = view
         self.points = FileRepo()
         self.file_path = ""
-        
+
         self.delay = 15  # ms
         self.photo: Optional[PhotoImage] = None
 
@@ -28,20 +29,18 @@ class Controller:
             return
         self.file_path = file_path
         self.video.run_video(self.file_path)
-         
+
         coef = 1080 / self.video.width
         if self.video.height * coef > 720:
             coef = 720 / self.video.height
-        
+
         self.video.width = int(self.video.width * coef) 
         self.video.height = int(self.video.height * coef)
-        
-        
-        self.view.set_size(width=self.video.width, height=self.video.height)
-        self.play_video()
-        self.view.add_buttons(self.play_video)
 
-    
+        self.view.set_size(width=self.video.width, height=self.video.height)
+        self.play_frame()
+        self.view.add_buttons(self.play_frame, self.play_video_button)
+
     def save_file(self) -> None:
         file_path = filedialog.asksaveasfile(
             initialdir="./",
@@ -51,8 +50,7 @@ class Controller:
         if file_path != "":
             self.points.save_file(file_path)
 
-  
-    def play_video(self) -> None:
+    def play_frame(self) -> None:
         """
         Get a frame from the video source, and go to the next frame
         automatically.
@@ -62,3 +60,16 @@ class Controller:
             return
         self.photo = PhotoImage(image=fromarray(frame))
         self.view.canvas.create_image(0, 0, image=self.photo, anchor=NW)
+    
+    def play_video_button(self) -> None:
+        self.pause = not self.pause
+        
+        if not self.pause:
+            self.run_video()
+    
+    def run_video(self) -> None:
+        if self.pause:
+            return
+        
+        self.play_frame()
+        self.view.parent.after(self.delay, self.run_video)
