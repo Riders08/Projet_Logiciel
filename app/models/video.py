@@ -5,7 +5,7 @@ from PIL.ImageTk import PhotoImage
 from tkinter import messagebox, Canvas, NW
 from cv2 import (
     VideoCapture, CAP_PROP_FRAME_WIDTH, CAP_PROP_FRAME_HEIGHT, COLOR_BGR2RGB,
-    cvtColor
+    cvtColor, resize
 )
 
 class Video:
@@ -38,4 +38,5 @@ class Video:
             return None
 
         self.pause = False
+        frame = resize(frame, (self.width, self.height))
         return cvtColor(frame, COLOR_BGR2RGB)

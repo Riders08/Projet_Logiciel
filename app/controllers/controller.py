@@ -28,7 +28,16 @@ class Controller:
             return
         self.file_path = file_path
         self.video.run_video(self.file_path)
-        self.view.set_size(self.video.width, self.video.height)
+         
+        coef = 1080 / self.video.width
+        if self.video.height * coef > 720:
+            coef = 720 / self.video.height
+        
+        self.video.width = int(self.video.width * coef) 
+        self.video.height = int(self.video.height * coef)
+        
+        
+        self.view.set_size(width=self.video.width, height=self.video.height)
         self.play_video()
                     
                     
