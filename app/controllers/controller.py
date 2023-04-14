@@ -39,8 +39,8 @@ class Controller:
         
         self.view.set_size(width=self.video.width, height=self.video.height)
         self.play_video()
-                    
-                    
+        self.view.add_buttons(self.play_video)
+
     
     def save_file(self) -> None:
         file_path = filedialog.asksaveasfile(
@@ -62,7 +62,3 @@ class Controller:
             return
         self.photo = PhotoImage(image=fromarray(frame))
         self.view.canvas.create_image(0, 0, image=self.photo, anchor=NW)
-        
-        
-        
-        self.view.parent.after(self.delay, self.play_video)

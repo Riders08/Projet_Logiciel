@@ -3,7 +3,7 @@ from tkinter import Frame,Menu
 from typing import Optional
 
 from PIL.ImageTk import PhotoImage
-from tkinter import Canvas
+from tkinter import Canvas, Button
 
 
 class View(Frame):
@@ -18,6 +18,7 @@ class View(Frame):
         self.photo: Optional[PhotoImage] = None
 
         self.canvas.pack()
+        
 
     def set_controller(self, controller):
         self.controller = controller
@@ -37,3 +38,7 @@ class View(Frame):
 
     def set_size(self, width: int, height: int):
         self.canvas.config(width=width, height=height)
+        
+    def add_buttons(self, forward_func) -> None:
+        forward_button = Button(self.parent, text="Next frame", command=forward_func)
+        forward_button.pack()
