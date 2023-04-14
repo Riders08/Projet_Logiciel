@@ -20,5 +20,7 @@ class View(Frame):
         menuBar.add_cascade(label='edit',menu=menuedit)
         menuBar.add_cascade(label='view',menu=menuview)
         menufile.add_command(label="open", command = self.controller.open_file_explorer)
+        menufile.add_command(label="export", command = self.controller.save_file)
+
 
         self.parent.config(menu=menuBar)
