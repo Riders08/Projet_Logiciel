@@ -113,7 +113,7 @@ pip install -r tests/requirements.txt
 _If you installed the packages with a [virtual env](#virtual-environment),
 remember to activate it before to run it._
 ```shell
-coverage run -m unittest app/**/test**.py
+coverage run -m unittest tests/test**.py
 ```
 
 ### Step 3. Run the coverage
