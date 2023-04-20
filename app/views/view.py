@@ -25,16 +25,12 @@ class View(Frame):
         self.__set_menuBar()
     
     def __set_menuBar(self):
-        menuBar=Menu(self.parent)
-        menufile= Menu(menuBar, tearoff = 0)
-        menuedit= Menu(menuBar, tearoff = 0)
-        menuview= Menu(menuBar, tearoff = 0)
-        menuBar.add_cascade(label='file',menu=menufile)
-        menuBar.add_cascade(label='edit',menu=menuedit)
-        menuBar.add_cascade(label='view',menu=menuview)
-        menufile.add_command(label="open", command = self.controller.open_file_explorer)
-        menufile.add_command(label="export", command = self.controller.save_file)
-        self.parent.config(menu=menuBar)
+        menubar = Menu(self.parent)
+        file_button = Menu(menubar, tearoff = 0)
+        menubar.add_cascade(label="File",menu=file_button)
+        file_button.add_command(label="Open", command = self.controller.open_file_explorer)
+        file_button.add_command(label="Export", command = self.controller.save_file)
+        self.parent.config(menu=menubar)
 
     def set_size(self, width: int, height: int):
         self.canvas.config(width=width, height=height)
