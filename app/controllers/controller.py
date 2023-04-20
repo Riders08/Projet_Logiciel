@@ -1,8 +1,9 @@
+import os
 from typing import Optional
 
 from PIL.Image import fromarray
 from PIL.ImageTk import PhotoImage
-from tkinter import NW, filedialog
+from tkinter import NW, filedialog, messagebox
 
 from models.points import  FileRepo
 # Only for typing support
@@ -34,7 +35,7 @@ class Controller:
         if self.video.height * coef > 720:
             coef = 720 / self.video.height
 
-        self.video.width = int(self.video.width * coef) 
+        self.video.width = int(self.video.width * coef)
         self.video.height = int(self.video.height * coef)
 
         self.view.set_size(width=self.video.width, height=self.video.height)
@@ -46,9 +47,24 @@ class Controller:
             initialdir="./",
             title="Sauvegarder un fichier",
             filetypes=(("Fichier CSV", "*.csv"),)
+        )
+        if file_path is None or file_path.name == "":
+            messagebox.showerror(
+                title="Alerte",
+                message="Une erreur est survenue lors de la sauvegarde du fichier."
             )
-        if file_path != "":
-            self.points.save_file(file_path)
+            return
+        if os.path.exists(file_path.name):
+            messagebox.showerror(
+                title="Alerte",
+                message="Un fichier avec ce nom existe déjà. Veuillez en choisir un autre."
+            )
+            return
+        self.points.save_file(file_path.name)
+        messagebox.showinfo(
+            title="Title",
+            message="Fichier sauvegardé avec succès."
+        )
 
     def play_frame(self) -> None:
         """
@@ -60,16 +76,16 @@ class Controller:
             return
         self.photo = PhotoImage(image=fromarray(frame))
         self.view.canvas.create_image(0, 0, image=self.photo, anchor=NW)
-    
+
     def play_video_button(self) -> None:
         self.pause = not self.pause
-        
+
         if not self.pause:
             self.run_video()
-    
+
     def run_video(self) -> None:
         if self.pause:
             return
-        
+
         self.play_frame()
         self.view.parent.after(self.delay, self.run_video)
