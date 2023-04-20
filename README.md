@@ -109,14 +109,23 @@ You can install them easily with:
 pip install -r tests/requirements.txt
 ```
 
-### Step 2. Run with coverage & unittest
-_If you installed the packages with a [virtual env](#virtual-environment),
-remember to activate it before to run it._
+### Step 2. Run with unittest
+You can run the unittests with the following command:
+
 ```shell
-coverage run -m unittest tests/test**.py
+python3 -m unittest tests/test**.py
 ```
 
 ### Step 3. Run the coverage
+_If you installed the packages with a [virtual env](#virtual-environment),
+remember to activate it before to run it._
+
+If you want to have the coverage, you need to run the unittes with the following
+command instead:
+```shell
+coverage run -m unittest tests/test**.py
+```
+And then run to show the report:
 ```shell
 coverage report -m
 ```
