@@ -11,6 +11,7 @@ stages:
 build-job1:
   stage: build
   script :
+    - pip install -r requirements.txt
     - pip install -r tests/requirements.txt
 
 test-job1:
