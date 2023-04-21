@@ -11,7 +11,8 @@ stages:
 build-job1:
   stage: build
   script :
-    - pip install coverage
+    - python3 -m pip install -r requirements.txt
+    - python3 -m pip install -r tests/requirements.txt
 
 test-job1:
   stage: test
@@ -21,6 +22,5 @@ test-job1:
 coverage-job1:
   stage: coverage
   script :
-    - coverage run -m unittest
-    - coverage run --source=run -m pytest
-    - coverage report -m
+    - python3 -m coverage run --source=app -m pytest
+    - python3 -m coverage report -m
