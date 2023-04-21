@@ -22,5 +22,5 @@ coverage-job1:
   stage: coverage
   script :
     - coverage run -m unittest
-    - coverage run --source=app -m pytest
+    - coverage run --source=run -m pytest
     - coverage report -m
