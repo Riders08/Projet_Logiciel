@@ -97,7 +97,9 @@ py app/main.py
 
 Unit tests are created with the default unittest package of python.
 
-To run the coverage, one additional python packages is necessary:
+To run the unit tests, two additional python packages are necessary:
+- [pytest](https://pypi.org/project/pytest) will run all function that start
+with `test` in the selected range, and display the results in a clear interface
 - [coverage](https://pypi.org/project/coverage) will run the tests, and generate
 with the result a `.coverage` (which is gitignored), then can display the code
 coverage of our tests
@@ -113,17 +115,17 @@ pip install -r tests/requirements.txt
 You can run the unittests with the following command:
 
 ```shell
-python3 -m unittest
+python3 -m unittest -v
 ```
 
 ### Step 3. Run the coverage
 _If you installed the packages with a [virtual env](#virtual-environment),
 remember to activate it before to run it._
 
-If you want to have the coverage, you need to run the unittes with the following
-command instead:
+If you want to have the coverage, you need to run the unittest with the pytest
+module:
 ```shell
-coverage run -m unittest
+coverage run --source=app -m pytest
 ```
 And then run to show the report:
 ```shell
