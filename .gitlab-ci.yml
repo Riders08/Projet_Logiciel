@@ -12,8 +12,7 @@ build-job1:
   stage: build
   script :
     - pip install -r requirements.txt
-    - pip install -r tests/requirements.txt
-    - pip install pytest-xdist pytest-cov pytest-mock pytest-sugar
+    - pip install coverage
 
 test-job1:
   stage: test
