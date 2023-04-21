@@ -84,12 +84,12 @@ remember to activate it before to run it._
 
 On Unix / macOS:
 ```shell
-python3 app/main.py
+python3 run.py
 ```
 
 On Windows:
 ```powershell
-py app/main.py
+py run.py
 ```
 
 
