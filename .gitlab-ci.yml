@@ -8,19 +8,29 @@ stages:
   - test
   - coverage
 
-build-job1:
+cache:
+  key: "$CI_PIPELINE_ID"
+  paths:
+    - venv/
+
+venv:
   stage: build
   script :
-    - pip install -r requirements.txt
-    - pip install -r tests/requirements.txt
+    - python3 -m venv venv
 
-test-job1:
+install-deps:
+  stage: build
+  script :
+    - venv/bin/pip install -r requirements.txt
+    - venv/bin/pip install -r tests/requirements.txt
+
+unittests:
   stage: test
   script :
-    - python3 -m unittest -v
+    - venv/bin/python3 -m unittest -v
 
-coverage-job1:
+coverage:
   stage: coverage
   script :
-    - coverage run --source=app -m pytest .
-    - coverage report -m
+    - venv/bin/coverage run --source=app -m pytest
+    - venv/bin/coverage report -m
