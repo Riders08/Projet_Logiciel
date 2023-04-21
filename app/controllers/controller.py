@@ -5,10 +5,10 @@ from PIL.Image import fromarray
 from PIL.ImageTk import PhotoImage
 from tkinter import NW, filedialog, messagebox
 
-from models.points import  FileRepo
+from app.models.points import  FileRepo
 # Only for typing support
-from models.video import Video
-from views import View
+from app.models.video import Video
+from app.views import View
 
 class Controller:
     def __init__(self, video: Video, view: View):

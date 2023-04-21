@@ -1,6 +1,6 @@
-from models import Video
-from views import View
-from controllers import Controller
+from app.models import Video
+from app.views import View
+from app.controllers import Controller
 
 from tkinter import Tk
 
