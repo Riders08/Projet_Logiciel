@@ -13,19 +13,23 @@ cache:
   paths:
     - venv/
 
-build-job1:
+venv:
   stage: build
   script :
     - python3 -m venv venv
+
+install-deps:
+  stage: build
+  script :
     - venv/bin/pip install -r requirements.txt
     - venv/bin/pip install -r tests/requirements.txt
 
-test-job1:
+unittests:
   stage: test
   script :
     - venv/bin/python3 -m unittest -v
 
-coverage-job1:
+coverage:
   stage: coverage
   script :
     - venv/bin/coverage run --source=app -m pytest
