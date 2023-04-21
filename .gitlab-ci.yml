@@ -12,16 +12,17 @@ build-job1:
   stage: build
   script :
     - python3 -m venv venv
-    - venv/bin/pip install -r requirements.txt
-    - venv/bin/pip install -r tests/requirements.txt
+    - source venv/bin/activate
+    - pip install -r requirements.txt
+    - pip install -r tests/requirements.txt
 
 test-job1:
   stage: test
   script :
-    - venv/bin/python -m unittest -v
+    - python -m unittest -v
 
 coverage-job1:
   stage: coverage
   script :
-    - venv/bin/python -m coverage run --source=app -m pytest
-    - venv/bin/python -m coverage report -m
+    - coverage run --source=app -m pytest
+    - coverage report -m
