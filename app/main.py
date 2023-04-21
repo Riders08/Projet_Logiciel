@@ -19,8 +19,3 @@ class Application(Tk):
         controller = Controller(video, view)
         # set the controller to view
         view.set_controller(controller)
-
-
-if __name__ == "__main__":
-    app = Application()
-    app.mainloop()
