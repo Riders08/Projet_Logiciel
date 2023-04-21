@@ -9,6 +9,7 @@ venv/
 # Python testing & coverage
 .pytest_cache/
 .coverage
+coverage.xml
 
 # OS Files
 .DS_Store
