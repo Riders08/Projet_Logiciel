@@ -103,7 +103,7 @@ with the result a `.coverage` (which is gitignored), then can display the code
 coverage of our tests
 
 ### Step 1. Install the dependencies
-The python packages are listed in [requirements.txt](./tests/requirements.txt).
+The python packages are listed in [requirements.txt](tests/requirements.txt).
 You can install them easily with:
 ```shell
 pip install -r tests/requirements.txt
@@ -113,7 +113,7 @@ pip install -r tests/requirements.txt
 You can run the unittests with the following command:
 
 ```shell
-python3 -m unittest tests/test**.py
+python3 -m unittest
 ```
 
 ### Step 3. Run the coverage
@@ -123,7 +123,7 @@ remember to activate it before to run it._
 If you want to have the coverage, you need to run the unittes with the following
 command instead:
 ```shell
-coverage run -m unittest tests/test**.py
+coverage run -m unittest
 ```
 And then run to show the report:
 ```shell
