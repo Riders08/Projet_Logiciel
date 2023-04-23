@@ -67,14 +67,14 @@ _As we are installing and using packages, in order to avoid conflicts, using a
 python [virtual environment](#virtual-environment) is recommended (but 100%
 optional)._
 
-To run the test, more dependencies are required. To learn more, click
-[here](#unit-tests).
-
 The python packages are listed in [requirements.txt](./requirements.txt).
 You can install them easily with:
 ```shell
 pip install -r requirements.txt
 ```
+
+To run the test, more dependencies are required. To learn more, click
+[here](#unit-tests).
 
 
 ## Run the application
@@ -112,8 +112,11 @@ pip install -r tests/requirements.txt
 ```
 
 ### Step 2. Run with unittest
-You can run the unittests with the following command:
-
+You can run the unit tests with the package _pytest_ or with the default module
+_unittest_:
+```shell
+pytest -v
+```
 ```shell
 python3 -m unittest -v
 ```
