@@ -54,12 +54,6 @@ class Controller:
                 message="Une erreur est survenue lors de la sauvegarde du fichier."
             )
             return
-        if os.path.exists(file_path.name):
-            messagebox.showerror(
-                title="Alerte",
-                message="Un fichier avec ce nom existe déjà. Veuillez en choisir un autre."
-            )
-            return
         self.points.save_file(file_path.name)
         messagebox.showinfo(
             title="Title",
