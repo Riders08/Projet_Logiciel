@@ -12,6 +12,7 @@ subject "Développement logiciel" in first year.
 3. [Unit tests](#unit-tests)
 4. [Virtual environment](#virtual-environment)
 5. [Code Style](#code-style)
+6. [List of Issues](#list-of-issues)
 
 
 ## Dependencies
@@ -26,8 +27,7 @@ GUI.
 
 First, let's see if tkinter is installed in your system:
 
-On Unix / macOS:
-```shell
+On Unix / macOS:Issues.png
 python3 -m tkinter
 ```
 
@@ -154,7 +154,7 @@ python3 -m venv venv
 source venv/bin/activate
 ```
 
-### On Windows:
+### On Windows:Issues.png
 ```powershell
 py -m venv venv
 chmod +x venv/bin/activate
@@ -184,3 +184,8 @@ The docstrings are writen according to the
 [PEP 257](https://peps.python.org/pep-0257/) and the
 [Google](https://github.com/google/styleguide/blob/gh-pages/pyguide.md#38-comments-and-docstrings)
 's docstrings style.
+
+
+## List of issues 
+
+![Issues.png](./assets/Issues.png)
