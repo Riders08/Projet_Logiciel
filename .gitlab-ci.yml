@@ -1,3 +1,4 @@
+
 default:
   tags:
     - CREMI
@@ -8,29 +9,44 @@ stages:
   - test
   - coverage
 
-cache:
-  key: "$CI_PIPELINE_ID"
-  paths:
-    - venv/
+test:
+  stage: build
+  script:
+    - python3 -V
+
+.dependencies_cache:
+  cache:
+    key: "$CI_PIPELINE_ID"
+    paths:
+      - venv/
+    policy: pull
 
 venv:
   stage: build
-  script :
+  script:
     - python3 -m venv venv
+  extends: .dependencies_cache
+  cache:
+    policy: push
 
 install-deps:
   stage: build
-  script :
+  script:
     - venv/bin/pip install -r requirements.txt
     - venv/bin/pip install -r tests/requirements.txt
+  extends: .dependencies_cache
+  cache:
+    policy: pull-push
 
 unittests:
   stage: test
-  script :
+  script:
     - venv/bin/python3 -m unittest -v
+  extends: .dependencies_cache
 
 coverage:
   stage: coverage
-  script :
+  script:
     - venv/bin/coverage run --source=app -m pytest
     - venv/bin/coverage report -m
+  extends: .dependencies_cache
