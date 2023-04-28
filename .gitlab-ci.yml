@@ -9,11 +9,6 @@ stages:
   - test
   - coverage
 
-test:
-  stage: build
-  script:
-    - python3 -V
-
 .dependencies_cache:
   cache:
     key: "$CI_PIPELINE_ID"
