@@ -5,7 +5,7 @@ from PIL.Image import fromarray
 from PIL.ImageTk import PhotoImage
 from tkinter import NW, filedialog, messagebox
 
-from app.models.points import  FileRepo
+from app.models.points import FileRepo
 # Only for typing support
 from app.models.video import Video
 from app.views import View
@@ -20,6 +20,8 @@ class Controller:
 
         self.delay = 15  # ms
         self.photo: Optional[PhotoImage] = None
+
+        self.last_placed_point_id: int = 0
 
     def open_file_explorer(self) -> None:
         file_path = filedialog.askopenfilename(
@@ -70,6 +72,13 @@ class Controller:
             return
         self.photo = PhotoImage(image=fromarray(frame))
         self.view.canvas.create_image(0, 0, image=self.photo, anchor=NW)
+        self.view.canvas.bind("<Button-1>", self.add_point)
+
+    def add_point(self, event) -> None:
+        if self.last_placed_point_id == self.video.frame_id:
+            return
+        self.last_placed_point_id = self.video.frame_id
+        self.points.add_point(self.video.frame_id, event.x, event.y)
 
     def play_video_button(self) -> None:
         self.pause = not self.pause
