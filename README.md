@@ -27,7 +27,8 @@ GUI.
 
 First, let's see if tkinter is installed in your system:
 
-On Unix / macOS:Issues.png
+On Unix / macOS:
+```shell
 python3 -m tkinter
 ```
 
@@ -154,7 +155,7 @@ python3 -m venv venv
 source venv/bin/activate
 ```
 
-### On Windows:Issues.png
+### On Windows:
 ```powershell
 py -m venv venv
 chmod +x venv/bin/activate
@@ -186,6 +187,6 @@ The docstrings are writen according to the
 's docstrings style.
 
 
-## List of issues 
+## List of issues
 
 ![Issues.png](./assets/Issues.png)
