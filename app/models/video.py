@@ -1,8 +1,7 @@
 from typing import Optional
 
 from numpy import ndarray
-from PIL.ImageTk import PhotoImage
-from tkinter import messagebox, Canvas, NW
+from tkinter import messagebox
 from cv2 import (
     VideoCapture, CAP_PROP_FRAME_WIDTH, CAP_PROP_FRAME_HEIGHT, COLOR_BGR2RGB,
     cvtColor, resize
