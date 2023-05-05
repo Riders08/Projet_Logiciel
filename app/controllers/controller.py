@@ -68,19 +68,16 @@ class Controller:
         Get a frame from the video source, and go to the next frame
         automatically.
         """
-        frame = self.video.get_frame()
-        if frame is None:
-            return
-        self.photo = PhotoImage(image=fromarray(frame))
-        self.view.canvas.create_image(0, 0, image=self.photo, anchor=NW)
-        self.view.canvas.bind("<Button-1>", self.add_point)
+        self.__display_frame(self.video.get_frame())
 
     def play_last_frame(self) -> None:
         """
         Get a frame from the video source, and go to the next frame
         automatically.
         """
-        frame = self.video.get_last_frame()
+        self.__display_frame(self.video.get_last_frame())
+
+    def __display_frame(self, frame):
         if frame is None:
             return
         self.photo = PhotoImage(image=fromarray(frame))
