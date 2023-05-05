@@ -5,9 +5,11 @@ from PIL.ImageTk import PhotoImage
 from tkinter import NW, filedialog, messagebox
 
 from app.models.points import FileRepo
+
 # Only for typing support
 from app.models.video import Video
 from app.views import View
+
 
 class Controller:
     def __init__(self, video: Video, view: View):
@@ -26,7 +28,8 @@ class Controller:
         file_path = filedialog.askopenfilename(
             initialdir="./",
             title="Sélectionnez une vidéo",
-            filetypes=(("Vidéos", "*.mov, *.mp4"),))
+            filetypes=(("Vidéos", "*.mov, *.mp4"),),
+        )
         if file_path == "":
             return
         self.file_path = file_path
@@ -47,19 +50,16 @@ class Controller:
         file_path = filedialog.asksaveasfile(
             initialdir="./",
             title="Sauvegarder un fichier",
-            filetypes=(("Fichier CSV", "*.csv"),)
+            filetypes=(("Fichier CSV", "*.csv"),),
         )
         if file_path is None or file_path.name == "":
             messagebox.showerror(
                 title="Alerte",
-                message="Une erreur est survenue lors de la sauvegarde du fichier."
+                message="Une erreur est survenue lors de la sauvegarde du fichier.",
             )
             return
         self.points.save_file(file_path.name)
-        messagebox.showinfo(
-            title="Title",
-            message="Fichier sauvegardé avec succès."
-        )
+        messagebox.showinfo(title="Title", message="Fichier sauvegardé avec succès.")
 
     def play_frame(self) -> None:
         """

@@ -1,4 +1,4 @@
-from tkinter import Frame,Menu
+from tkinter import Frame, Menu
 
 from typing import Optional
 
@@ -10,7 +10,7 @@ class View(Frame):
     def __init__(self, parent):
         super().__init__(parent)
         self.controller = None
-        self.parent=parent
+        self.parent = parent
 
         self.canvas = Canvas(self.parent)
         self.delay = 15  # ms
@@ -25,10 +25,12 @@ class View(Frame):
 
     def __set_menuBar(self):
         menubar = Menu(self.parent)
-        file_button = Menu(menubar, tearoff = 0)
-        menubar.add_cascade(label="File",menu=file_button)
-        file_button.add_command(label="Open", command = self.controller.open_file_explorer)
-        file_button.add_command(label="Export", command = self.controller.save_file)
+        file_button = Menu(menubar, tearoff=0)
+        menubar.add_cascade(label="File", menu=file_button)
+        file_button.add_command(
+            label="Open", command=self.controller.open_file_explorer
+        )
+        file_button.add_command(label="Export", command=self.controller.save_file)
         self.parent.config(menu=menubar)
 
     def set_size(self, width: int, height: int):
@@ -36,7 +38,7 @@ class View(Frame):
 
     def add_buttons(self, forward_func, play_func) -> None:
         button_frame = Frame(self.parent)
-        button_frame.place(x = 540, y = 650)
+        button_frame.place(x=540, y=650)
 
         forward_button = Button(button_frame, text="Next frame", command=forward_func)
         forward_button.pack()

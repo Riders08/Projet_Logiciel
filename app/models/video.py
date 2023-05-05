@@ -3,9 +3,14 @@ from typing import Optional
 from numpy import ndarray
 from tkinter import messagebox
 from cv2 import (
-    VideoCapture, CAP_PROP_FRAME_WIDTH, CAP_PROP_FRAME_HEIGHT, COLOR_BGR2RGB,
-    cvtColor, resize
+    VideoCapture,
+    CAP_PROP_FRAME_WIDTH,
+    CAP_PROP_FRAME_HEIGHT,
+    COLOR_BGR2RGB,
+    cvtColor,
+    resize,
 )
+
 
 class Video:
     def __init__(self):
