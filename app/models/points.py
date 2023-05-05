@@ -9,7 +9,6 @@ class Point:
         self.x = x
         self.y = y
 
-
     def get_x(self) -> int:
         return self.x
 
@@ -29,13 +28,12 @@ class Point:
 class FileRepo:
     def __init__(self):
         self.point_list: List[Point] = []
-        
 
     def add_point(self, frame_id: int, x: int, y: int) -> None:
-        if len(self.point_list)==0:
+        if len(self.point_list) == 0:
             self.point_list.append(Point(frame_id, x, y))
 
-        elif self.point_list[-1].get_id()==frame_id:
+        elif self.point_list[-1].get_id() == frame_id:
             self.point_list[-1].set_x(x)
             self.point_list[-1].set_y(y)
         else:
@@ -47,5 +45,3 @@ class FileRepo:
             file.writerow(["Id", "x", "y"])
             for p in self.point_list:
                 file.writerow([p.get_id(), p.get_x(), p.get_y()])
-    
-    

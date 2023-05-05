@@ -15,7 +15,6 @@ class TestFileRepo(unittest.TestCase):
             arr.append(Point(i, randint(0, 100), randint(0, 100)))
         return arr
 
-
     def test_file_repo(self):
         file_repo = FileRepo()
         rand_points = self.random_points(100)
@@ -25,7 +24,7 @@ class TestFileRepo(unittest.TestCase):
         file_repo.save_file("test.csv")
 
         with open("test.csv") as f:
-            file = reader(f, delimiter=',')
+            file = reader(f, delimiter=",")
 
             for i, row in enumerate(file):
                 if i == 0:
