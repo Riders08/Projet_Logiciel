@@ -1,5 +1,5 @@
 import csv
-from typing import List
+from typing import List, Optional
 from typing_extensions import Final
 
 
@@ -29,15 +29,18 @@ class FileRepo:
     def __init__(self):
         self.point_list: List[Point] = []
 
-    def add_point(self, frame_id: int, x: int, y: int) -> None:
-        index = None
-        for i, point in enumerate(self.point_list):
+    def get_point(self, frame_id: int) -> Optional[Point]:
+        for point in self.point_list:
             if point.get_id() == frame_id:
-                index = i
+                return point
+        return None
 
-        if index is None:
+    def add_point(self, frame_id: int, x: int, y: int) -> None:
+        frame = self.get_point(frame_id)
+        if frame is None:
             self.point_list.append(Point(frame_id, x, y))
             return
+        index = frame.get_id()
         self.point_list[index].set_x(x)
         self.point_list[index].set_y(y)
 
