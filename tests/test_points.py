@@ -23,13 +23,15 @@ class TestFileRepo(unittest.TestCase):
             file_repo.add_point(p.frame_id, p.x, p.y)
         file_repo.save_file("test.csv")
 
+        file_result = []
         with open("test.csv") as f:
             file = reader(f, delimiter=",")
+            for i, point in enumerate(file):
+                file_result.append(point)
 
-            for i, row in enumerate(file):
-                if i == 0:
-                    assert list(row) == ["Id", "x", "y"]
-                    continue
-                p = rand_points[i - 1]
-                assert list(row) == [str(p.frame_id), str(p.x), str(p.y)]
+        assert file_result[0] == ["Id", "x", "y"]
+
+        for i, point in enumerate(rand_points):
+            file_row = file_result[i + 1]
+            assert file_row == [str(point.frame_id), str(point.x), str(point.y)]
         os.remove("test.csv")
