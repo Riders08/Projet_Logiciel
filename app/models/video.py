@@ -13,6 +13,7 @@ class Video:
         self.cap: Optional[VideoCapture] = None
         self.height: int = 0
         self.width: int = 0
+        self.frame_id: int = 0
 
     def run_video(self, path: str):
         self.cap = VideoCapture(path)
@@ -35,5 +36,6 @@ class Video:
             messagebox.showerror(title="Alert", message="End of the video.")
             return None
 
+        self.frame_id += 1
         frame = resize(frame, (self.width, self.height))
         return cvtColor(frame, COLOR_BGR2RGB)
