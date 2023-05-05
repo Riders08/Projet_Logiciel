@@ -33,7 +33,7 @@ class Controller:
         if file_path == "":
             return
         self.file_path = file_path
-        self.video.run_video(self.file_path)
+        self.video.set_video(self.file_path)
 
         coef = 1080 / self.video.width
         if self.video.height * coef > 720:
@@ -44,7 +44,9 @@ class Controller:
 
         self.view.set_size(width=self.video.width, height=self.video.height)
         self.play_frame()
-        self.view.add_buttons(self.play_frame, self.play_video_button)
+        self.view.add_buttons(
+            self.play_frame, self.play_video_button, self.play_last_frame
+        )
 
     def save_file(self) -> None:
         file_path = filedialog.asksaveasfile(
@@ -67,6 +69,18 @@ class Controller:
         automatically.
         """
         frame = self.video.get_frame()
+        if frame is None:
+            return
+        self.photo = PhotoImage(image=fromarray(frame))
+        self.view.canvas.create_image(0, 0, image=self.photo, anchor=NW)
+        self.view.canvas.bind("<Button-1>", self.add_point)
+
+    def play_last_frame(self) -> None:
+        """
+        Get a frame from the video source, and go to the next frame
+        automatically.
+        """
+        frame = self.video.get_last_frame()
         if frame is None:
             return
         self.photo = PhotoImage(image=fromarray(frame))
