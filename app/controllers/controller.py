@@ -79,6 +79,7 @@ class Controller:
             return
         self.last_placed_point_id = self.video.frame_id
         self.points.add_point(self.video.frame_id, event.x, event.y)
+        self.play_frame()
 
     def play_video_button(self) -> None:
         self.pause = not self.pause
