@@ -30,14 +30,16 @@ class FileRepo:
         self.point_list: List[Point] = []
 
     def add_point(self, frame_id: int, x: int, y: int) -> None:
-        if len(self.point_list) == 0:
-            self.point_list.append(Point(frame_id, x, y))
+        index = None
+        for i, point in enumerate(self.point_list):
+            if point.get_id() == frame_id:
+                index = i
 
-        elif self.point_list[-1].get_id() == frame_id:
-            self.point_list[-1].set_x(x)
-            self.point_list[-1].set_y(y)
-        else:
+        if index is None:
             self.point_list.append(Point(frame_id, x, y))
+            return
+        self.point_list[index].set_x(x)
+        self.point_list[index].set_y(y)
 
     def save_file(self, path: str) -> None:
         with open(path, "w", newline="") as f:
