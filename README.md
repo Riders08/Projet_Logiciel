@@ -189,4 +189,4 @@ The docstrings are writen according to the
 
 ## List of issues
 
-![Issues.png](./assets/Issues.png)
+![Issues.png](./assets/docs/Issues.png)
