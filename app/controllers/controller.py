@@ -1,6 +1,6 @@
 from typing import Optional
 
-from PIL.Image import fromarray
+from PIL import Image
 from PIL.ImageTk import PhotoImage
 from tkinter import NW, filedialog, messagebox
 
@@ -21,6 +21,7 @@ class Controller:
 
         self.delay = 15  # ms
         self.photo: Optional[PhotoImage] = None
+        self.__tk_image: Optional[PhotoImage] = None
 
         self.last_placed_point_id: int = 0
 
@@ -80,8 +81,16 @@ class Controller:
     def __display_frame(self, frame):
         if frame is None:
             return
-        self.photo = PhotoImage(image=fromarray(frame))
-        self.view.canvas.create_image(0, 0, image=self.photo, anchor=NW)
+        self.photo = Image.fromarray(frame)
+
+        point = self.points.get_point(self.video.frame_id)
+        image = self.photo
+        if point is not None:
+            point_image = Image.open("./assets/images/point.png")
+            image.paste(point_image, (point.x, point.y), mask=point_image)
+
+        self.__tk_image = PhotoImage(image=image)
+        self.view.canvas.create_image(0, 0, image=self.__tk_image, anchor=NW)
         self.view.canvas.bind("<Button-1>", self.add_point)
 
     def add_point(self, event) -> None:
