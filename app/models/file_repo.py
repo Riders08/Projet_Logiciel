@@ -15,13 +15,12 @@ class FileRepo:
         return None
 
     def add_point(self, frame_id: int, x: int, y: int) -> None:
-        frame = self.get_point(frame_id)
-        if frame is None:
+        point = self.get_point(frame_id)
+        if point is None:
             self.point_list.append(Point(frame_id, x, y))
             return
-        index = frame.get_id()
-        self.point_list[index].set_x(x)
-        self.point_list[index].set_y(y)
+        point.set_x(x)
+        point.set_y(y)
 
     def save_file(self, path: str) -> None:
         with open(path, "w", newline="") as f:
