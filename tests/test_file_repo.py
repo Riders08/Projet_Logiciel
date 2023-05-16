@@ -11,7 +11,9 @@ class TestFileRepo(unittest.TestCase):
     @staticmethod
     def random_points(n: int) -> List[Point]:
         arr = []
-        for i in range(n):
+        i = 0
+        for _ in range(n):
+            i += randint(1, 10)
             arr.append(Point(i, randint(0, 100), randint(0, 100)))
         return arr
 
