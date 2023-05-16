@@ -4,7 +4,7 @@ from PIL import Image
 from PIL.ImageTk import PhotoImage
 from tkinter import NW, filedialog, messagebox
 
-from app.models.points import FileRepo
+from app.models import FileRepo
 
 # Only for typing support
 from app.models.video import Video

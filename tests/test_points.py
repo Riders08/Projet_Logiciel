@@ -1,10 +1,10 @@
-from app.models import Point, FileRepo
-
 from csv import reader
 from random import randint
 from typing import List
 import os
 import unittest
+
+from app.models import Point, FileRepo
 
 
 class TestFileRepo(unittest.TestCase):
