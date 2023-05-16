@@ -17,7 +17,21 @@ class TestFileRepo(unittest.TestCase):
             arr.append(Point(i, randint(0, 100), randint(0, 100)))
         return arr
 
-    def test_file_repo(self):
+    def test_add_point(self):
+        file_repo = FileRepo()
+        rand_points = self.random_points(100)
+
+        for p in rand_points:
+            file_repo.add_point(p.frame_id, p.x, p.y)
+
+        for actual_point in rand_points:
+            point = file_repo.get_point(actual_point.get_id())
+            assert isinstance(point, Point)
+            assert actual_point.get_id() == point.get_id()
+            assert actual_point.get_x() == point.get_x()
+            assert actual_point.get_y() == point.get_y()
+
+    def test_save_csv(self):
         file_repo = FileRepo()
         rand_points = self.random_points(100)
 
