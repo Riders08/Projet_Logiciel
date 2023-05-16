@@ -1,25 +1,15 @@
 from csv import reader
-from random import randint
-from typing import List
 import os
 import unittest
 
 from app.models import Point, FileRepo
+from tests.utils import get_random_points_list
 
 
 class TestFileRepo(unittest.TestCase):
-    @staticmethod
-    def random_points(n: int) -> List[Point]:
-        arr = []
-        i = 0
-        for _ in range(n):
-            i += randint(1, 10)
-            arr.append(Point(i, randint(0, 100), randint(0, 100)))
-        return arr
-
     def test_add_point(self):
         file_repo = FileRepo()
-        rand_points = self.random_points(100)
+        rand_points = get_random_points_list(100)
 
         for p in rand_points:
             file_repo.add_point(p.frame_id, p.x, p.y)
@@ -33,7 +23,7 @@ class TestFileRepo(unittest.TestCase):
 
     def test_save_csv(self):
         file_repo = FileRepo()
-        rand_points = self.random_points(100)
+        rand_points = get_random_points_list(100)
 
         for p in rand_points:
             file_repo.add_point(p.frame_id, p.x, p.y)
