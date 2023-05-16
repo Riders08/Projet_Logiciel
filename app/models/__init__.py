@@ -1,4 +1,5 @@
-from .points import Point, FileRepo
+from .point import Point
+from .file_repo import FileRepo
 from .video import Video
 
 
