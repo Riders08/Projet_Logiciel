@@ -1,7 +1,9 @@
 from PIL.ImageTk import PhotoImage
-from tkinter import Canvas, Button, Frame, Menu, LEFT
+from tkinter import Canvas, Frame, Menu
 
 from typing import Optional
+
+from app.models import Button
 
 
 class View(Frame):
@@ -38,11 +40,6 @@ class View(Frame):
         button_frame = Frame(self.parent)
         button_frame.place(x=420, y=620)
 
-        last_button = Button(button_frame, text="Back", command=last_func)
-        last_button.pack(side=LEFT)
-
-        play_button = Button(button_frame, text="Play / pause", command=play_func)
-        play_button.pack(side=LEFT)
-
-        forward_button = Button(button_frame, text="Next", command=forward_func)
-        forward_button.pack(side=LEFT)
+        Button(button_frame, text="Back", command=last_func)
+        Button(button_frame, text="Play / pause", command=play_func)
+        Button(button_frame, text="Next", command=forward_func)
