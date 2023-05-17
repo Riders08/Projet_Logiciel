@@ -54,6 +54,9 @@ class Video:
             The frame as a numpy.ndarray object, or None if the frame
             does not exist (for example if it's the end of the video).
         """
+        if self.cap is None:
+            return None
+
         if self.frame_id == len(self.video):
             messagebox.showerror(title="Alert", message="End of the video.")
             return None
@@ -69,6 +72,9 @@ class Video:
             The frame as a numpy.ndarray object, or None if the frame
             does not exist (for example if it's the start of the video).
         """
+        if self.cap is None:
+            return None
+
         if self.frame_id == 0:
             return None
 
