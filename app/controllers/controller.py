@@ -61,23 +61,23 @@ class Controller:
         self.points.save_file(file_path.name)
         messagebox.showinfo(title="Title", message="Fichier sauvegardé avec succès.")
 
-    def play_frame(self) -> None:
+    def play_frame(self) -> bool:
         """
         Get a frame from the video source, and go to the next frame
         automatically.
         """
-        self.__display_frame(self.video.get_frame())
+        return self.__display_frame(self.video.get_frame())
 
-    def play_last_frame(self) -> None:
+    def play_last_frame(self) -> bool:
         """
         Get a frame from the video source, and go to the next frame
         automatically.
         """
-        self.__display_frame(self.video.get_last_frame())
+        return self.__display_frame(self.video.get_last_frame())
 
-    def __display_frame(self, frame):
+    def __display_frame(self, frame) -> bool:
         if frame is None:
-            return
+            return False
         self.photo = Image.fromarray(frame)
 
         point = self.points.get_point(self.video.frame_id)
@@ -96,6 +96,7 @@ class Controller:
         self.__tk_image = PhotoImage(image=image)
         self.view.canvas.create_image(0, 0, image=self.__tk_image, anchor=NW)
         self.view.canvas.bind("<Button-1>", self.add_point)
+        return True
 
     def add_point(self, event) -> None:
         if self.last_placed_point_id == self.video.frame_id:
@@ -114,5 +115,8 @@ class Controller:
         if self.pause:
             return
 
-        self.play_frame()
+        success = self.play_frame()
+        if not success:
+            self.pause = True
+            return
         self.view.parent.after(self.delay, self.run_video)
