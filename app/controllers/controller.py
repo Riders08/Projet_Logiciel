@@ -87,7 +87,7 @@ class Controller:
         image = self.photo
         if point is not None:
             point_image = Image.open("./assets/images/point.png")
-            image.paste(point_image, (point.x, point.y), mask=point_image)
+            image.paste(point_image, (point.get_x(), point.get_y()), mask=point_image)
 
         self.__tk_image = PhotoImage(image=image)
         self.view.canvas.create_image(0, 0, image=self.__tk_image, anchor=NW)

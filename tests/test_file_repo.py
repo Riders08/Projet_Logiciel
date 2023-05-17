@@ -12,7 +12,7 @@ class TestFileRepo(unittest.TestCase):
         rand_points = get_random_points_list(100)
 
         for p in rand_points:
-            file_repo.add_point(p.frame_id, p.x, p.y)
+            file_repo.add_point(p.get_id(), p.get_x(), p.get_y())
 
         for actual_point in rand_points:
             point = file_repo.get_point(actual_point.get_id())
@@ -26,7 +26,7 @@ class TestFileRepo(unittest.TestCase):
         rand_points = get_random_points_list(100)
 
         for p in rand_points:
-            file_repo.add_point(p.frame_id, p.x, p.y)
+            file_repo.add_point(p.get_id(), p.get_x(), p.get_y())
         file_repo.save_file("test.csv")
 
         file_result = []
@@ -39,5 +39,9 @@ class TestFileRepo(unittest.TestCase):
 
         for i, point in enumerate(rand_points):
             file_row = file_result[i + 1]
-            assert file_row == [str(point.frame_id), str(point.x), str(point.y)]
+            assert file_row == [
+                str(point.get_id()),
+                str(point.get_x()),
+                str(point.get_y()),
+            ]
         os.remove("test.csv")
