@@ -9,6 +9,7 @@ class Application(Tk):
     def __init__(self):
         super().__init__()
         self.title("Video Tracker")
+        self.resizable(False, False)
         self.geometry("1080x720")
 
         # create a video model
