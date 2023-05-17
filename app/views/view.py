@@ -1,9 +1,7 @@
-from tkinter import Frame, Menu, LEFT
+from PIL.ImageTk import PhotoImage
+from tkinter import Canvas, Button, Frame, Menu, LEFT
 
 from typing import Optional
-
-from PIL.ImageTk import PhotoImage
-from tkinter import Canvas, Button
 
 
 class View(Frame):
@@ -48,5 +46,3 @@ class View(Frame):
 
         forward_button = Button(button_frame, text="Next", command=forward_func)
         forward_button.pack(side=LEFT)
-        
-
