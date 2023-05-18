@@ -1,9 +1,9 @@
-from tkinter import Frame, Menu, LEFT
+from PIL.ImageTk import PhotoImage
+from tkinter import Canvas, Frame, Menu
 
 from typing import Optional
 
-from PIL.ImageTk import PhotoImage
-from tkinter import Canvas, Button
+from app.models import Button
 
 
 class View(Frame):
@@ -11,12 +11,11 @@ class View(Frame):
         super().__init__(parent)
         self.controller = None
         self.parent = parent
-        self.couleur="dodgerblue"
+        self.couleur = "dodgerblue"
         self.canvas = Canvas(self.parent)
         self.delay = 15  # ms
         self.filename = "./assets/videos/compteur.mp4"
         self.photo: Optional[PhotoImage] = None
-
         self.canvas.pack()
 
     def set_controller(self, controller):
@@ -38,13 +37,12 @@ class View(Frame):
 
     def add_buttons(self, forward_func, play_func, last_func) -> None:
         button_frame = Frame(self.parent)
+        button_frame.place(x=420, y=620)
+
+    def add_buttons(self, forward_func, play_func, last_func) -> None:
+        button_frame = Frame(self.parent)
         button_frame.place(x=465, y=650)
 
-        last_button = Button(button_frame, text="Back", disabledforeground=self.couleur,activebackground= self.couleur,command=last_func)
-        last_button.pack(side=LEFT)
-
-        play_button = Button(button_frame, text="Play / pause",disabledforeground=self.couleur,activebackground= self.couleur, command=play_func)
-        play_button.pack(side=LEFT)
-
-        forward_button = Button(button_frame, text="Next",disabledforeground=self.couleur,activebackground= self.couleur, command=forward_func)
-        forward_button.pack(side=LEFT)
+        Button(button_frame, text="Back",disabledforeground=self.couleur,activebackground= self.couleur, command=last_func)
+        Button(button_frame, text="Play / pause",disabledforeground=self.couleur,activebackground= self.couleur, command=play_func)
+        Button(button_frame, text="Next",disabledforeground=self.couleur,activebackground= self.couleur, command=forward_func)
