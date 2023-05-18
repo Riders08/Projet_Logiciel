@@ -37,10 +37,6 @@ class View(Frame):
 
     def add_buttons(self, forward_func, play_func, last_func) -> None:
         button_frame = Frame(self.parent)
-        button_frame.place(x=420, y=620)
-
-    def add_buttons(self, forward_func, play_func, last_func) -> None:
-        button_frame = Frame(self.parent)
         button_frame.place(x=465, y=650)
 
         Button(button_frame, "Back",self.couleur, last_func)
