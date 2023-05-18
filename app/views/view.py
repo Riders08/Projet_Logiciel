@@ -43,6 +43,6 @@ class View(Frame):
         button_frame = Frame(self.parent)
         button_frame.place(x=465, y=650)
 
-        Button(button_frame, text="Back",disabledforeground=self.couleur,activebackground= self.couleur, command=last_func)
-        Button(button_frame, text="Play / pause",disabledforeground=self.couleur,activebackground= self.couleur, command=play_func)
-        Button(button_frame, text="Next",disabledforeground=self.couleur,activebackground= self.couleur, command=forward_func)
+        Button(button_frame, "Back",self.couleur, last_func)
+        Button(button_frame, "Play / pause",self.couleur, play_func)
+        Button(button_frame, "Next",self.couleur, forward_func)
