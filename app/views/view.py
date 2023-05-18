@@ -45,11 +45,6 @@ class View(Frame):
 
         play_button = Button(button_frame, text="Play/Pause",disabledforeground=self.couleur, activebackground=self.couleur ,command=play_func)   
         play_button.pack(side=LEFT)
-        
-
+    
         forward_button = Button(button_frame, text="Next",disabledforeground=self.couleur,activebackground= self.couleur,command=forward_func)
         forward_button.pack(side=LEFT)
-
-    @staticmethod
-    def set_button_text(btn: Button, newtext: str):
-        btn.config(text=newtext)
